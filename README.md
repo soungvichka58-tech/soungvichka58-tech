@@ -12,7 +12,7 @@
      portrait: python scripts/prep_photo.py <photo> && python scripts/make_ascii_svg.py
      wordmark: python scripts/make_wordmark_svg.py --mode rock -->
 
-<h3><code>YOUR_USERNAME@github ~ $ whoami</code></h3>
+<h3><code>soungvichka58-tech@github ~ $ whoami</code></h3>
 
 <table>
 <tr>
