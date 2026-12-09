@@ -6,7 +6,7 @@ Usage: python generate_streak_svg.py [username] [output.svg]
 import sys, json, os, datetime, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-USER = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GH_PROFILE_USER", "YOUR_USERNAME")
+USER = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("GH_PROFILE_USER", "soungvichka58-tech")
 OUT  = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "contrib-heatmap.svg")
 
 def get_data(user):
@@ -22,7 +22,8 @@ def get_data(user):
         ]:
             if os.path.exists(fallback):
                 print(f"API failed ({e}); using local {fallback}")
-                raw = json.load(open(fallback, encoding="utf-8"))
+                with open(fallback, encoding="utf-8") as fh:
+                    raw = json.load(fh)
                 if "contributions" in raw:
                     return raw
                 elif "days" in raw:
@@ -83,7 +84,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewB
   text.lbl {{ fill:{GRAY}; font-size:13px; font-weight:600; }}
   text.total {{ fill:#e6edf3; font-size:15px; font-weight:700; }}
   .c {{ transform-box:fill-box; transform-origin:center; opacity:0; animation:pop {DUR}s ease-out both; }}
-  .g {{ animation:pop {DUR}s ease-out both, flash {DUR+0.15}s ease-out both; }}
+  .g {{ animation:pop {DUR:.2f}s ease-out both, flash {DUR+0.15:.2f}s ease-out both; }}
   @keyframes pop {{ 0%{{opacity:0;transform:scale(.2)}} 60%{{opacity:1;transform:scale(1.1)}} 100%{{opacity:1;transform:scale(1)}} }}
   @keyframes flash {{ 0%{{filter:brightness(2.4)}} 45%{{filter:brightness(2.4)}} 100%{{filter:brightness(1)}} }}
   @media (prefers-reduced-motion: reduce) {{ .c {{ opacity:1 !important; animation:none !important; }} }}

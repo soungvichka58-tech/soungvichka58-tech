@@ -12,7 +12,7 @@ jobs:
   refresh-graph:
     runs-on: ubuntu-latest
     env:
-      GH_PROFILE_USER: YOUR_USERNAME
+      GH_PROFILE_USER: soungvichka58-tech
 
     steps:
       - uses: actions/checkout@v4
