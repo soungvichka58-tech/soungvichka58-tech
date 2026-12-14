@@ -78,12 +78,13 @@ AMBIENT = 0.22
 FOG = 0.34             # how much the far end of the word dims, 0..1
 FOG_SPAN = 0.55        # world-units of depth the fog ramp covers
 
-# ---- palette (matches the rest of the profile) ----------------------------
-BG = "#0d1117"
-BG2 = "#111722"
-FRAME = "#30363d"
-TITLE_TEXT = "#7d8590"
-INK = "#c9d1d9"
+# ---- palette (modern cyber-aurora dark glass) -----------------------------
+BG = "#090d16"
+BG2 = "#111827"
+FRAME = "#334155"
+TITLE_TEXT = "#94a3b8"
+INK = "url(#wmInk)"
+SCAN = "#38bdf8"
 
 PAD = 18
 TITLEBAR_H = 28
@@ -243,13 +244,44 @@ def emit(frames, mode, out, dur, reveal):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas_w:.0f}" height="{canvas_h:.0f}" '
         f'viewBox="0 0 {canvas_w:.0f} {canvas_h:.0f}" font-family="ui-monospace, SFMono-Regular, '
         f'Menlo, Consolas, monospace">',
-        '<defs><linearGradient id="wbg" x1="0" y1="0" x2="0" y2="1">'
+        '<defs>'
+        '<linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1">'
         f'<stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/>'
-        '</linearGradient></defs>',
-        f'<rect width="{canvas_w:.0f}" height="{canvas_h:.0f}" rx="12" fill="url(#wbg)"/>',
-        f'<rect x="0.5" y="0.5" width="{canvas_w-1:.0f}" height="{canvas_h-1:.0f}" rx="12" '
-        f'fill="none" stroke="{FRAME}" stroke-width="1"/>',
-        f'<line x1="0" y1="{TITLEBAR_H}" x2="{canvas_w:.0f}" y2="{TITLEBAR_H}" stroke="{FRAME}"/>',
+        '</linearGradient>'
+        '<linearGradient id="wborder" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#38bdf8">'
+        '<animate attributeName="stop-color" values="#38bdf8;#a855f7;#34d399;#38bdf8" dur="8s" repeatCount="indefinite"/>'
+        '</stop>'
+        '<stop offset="100%" stop-color="#c084fc">'
+        '<animate attributeName="stop-color" values="#c084fc;#34d399;#38bdf8;#c084fc" dur="8s" repeatCount="indefinite"/>'
+        '</stop>'
+        '</linearGradient>'
+        f'<linearGradient id="wmInk" gradientUnits="userSpaceOnUse" x1="{PAD}" y1="0" x2="{canvas_w - PAD:.0f}" y2="0">'
+        '<stop offset="0%" stop-color="#38bdf8">'
+        '<animate attributeName="stop-color" values="#38bdf8;#818cf8;#34d399;#38bdf8" dur="6s" repeatCount="indefinite"/>'
+        '</stop>'
+        '<stop offset="50%" stop-color="#c084fc">'
+        '<animate attributeName="stop-color" values="#c084fc;#34d399;#38bdf8;#c084fc" dur="6s" repeatCount="indefinite"/>'
+        '</stop>'
+        '<stop offset="100%" stop-color="#34d399">'
+        '<animate attributeName="stop-color" values="#34d399;#38bdf8;#c084fc;#34d399" dur="6s" repeatCount="indefinite"/>'
+        '</stop>'
+        '</linearGradient>'
+        '<radialGradient id="wmGlow" cx="50%" cy="52%" r="48%">'
+        '<stop offset="0%" stop-color="#818cf8" stop-opacity="0.22"/>'
+        '<stop offset="55%" stop-color="#38bdf8" stop-opacity="0.08"/>'
+        '<stop offset="100%" stop-color="#090d16" stop-opacity="0"/>'
+        '</radialGradient>'
+        '<pattern id="wgrid" width="24" height="24" patternUnits="userSpaceOnUse">'
+        '<path d="M 24 0 L 0 0 0 24" fill="none" stroke="#94a3b8" stroke-opacity="0.05" stroke-width="1"/>'
+        '</pattern>'
+        '</defs>',
+        f'<rect width="{canvas_w:.0f}" height="{canvas_h:.0f}" rx="14" fill="url(#wbg)"/>',
+        f'<rect width="{canvas_w:.0f}" height="{canvas_h:.0f}" rx="14" fill="url(#wgrid)"/>',
+        f'<rect width="{canvas_w:.0f}" height="{canvas_h:.0f}" rx="14" fill="url(#wmGlow)"/>',
+        f'<rect x="0.75" y="0.75" width="{canvas_w-1.5:.1f}" height="{canvas_h-1.5:.1f}" rx="14" '
+        f'fill="none" stroke="url(#wborder)" stroke-width="1.4" stroke-opacity="0.72"/>',
+        f'<line x1="0" y1="{TITLEBAR_H}" x2="{canvas_w:.0f}" y2="{TITLEBAR_H}" stroke="{FRAME}" stroke-opacity="0.6"/>',
     ]
     for i, dot in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
         p.append(f'<circle cx="{PAD + i*15}" cy="{TITLEBAR_H/2}" r="4.5" fill="{dot}"/>')
@@ -288,7 +320,7 @@ def emit(frames, mode, out, dur, reveal):
     p.append(f'<g clip-path="url(#wipe)">{frame_g(frames[0])}'
              f'<set attributeName="opacity" to="0" begin="{reveal:.2f}s"/></g>')
     p.append(f'<rect x="{PAD}" y="{art_top+2:.1f}" width="{CELL_W*1.6:.1f}" height="{art_h-4:.1f}" '
-             f'fill="{INK}" opacity="0.16">'
+             f'fill="{SCAN}" opacity="0.32">'
              f'<animate attributeName="x" from="{PAD}" to="{PAD+art_w:.0f}" begin="0s" '
              f'dur="{reveal:.2f}s" fill="freeze"/>'
              f'<set attributeName="opacity" to="0" begin="{reveal:.2f}s"/></rect>')

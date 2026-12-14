@@ -45,12 +45,15 @@ ART_H = ROWS * CELL_H
 CANVAS_W = ART_W + PAD * 2
 CANVAS_H = TITLEBAR_H + ART_H + STATUS_H + PAD
 
-BG = "#0d1117"
-BG2 = "#111722"
-FRAME = "#30363d"
-TITLE_TEXT = "#7d8590"
-INK = "#c9d1d9"      # the single ascii color (matches Andrew6rant)
-CURSOR = "#c9d1d9"
+BG = "#090d16"
+BG2 = "#111827"
+FRAME = "#334155"
+TITLE_TEXT = "#94a3b8"
+INK = "url(#asciiGrad)"   # sleek cyber-aurora gradient (unified, never noisy)
+CURSOR = "#38bdf8"
+ACCENT_GREEN = "#34d399"
+ACCENT_CYAN = "#38bdf8"
+ACCENT_VIOLET = "#c084fc"
 
 # ---- reveal timing (one-shot; a cursor rasters top -> bottom) -------------
 ROW_DUR = 0.11
@@ -90,14 +93,40 @@ parts.append(
     f'viewBox="0 0 {CANVAS_W} {CANVAS_H}" font-family="ui-monospace, SFMono-Regular, '
     f'Menlo, Consolas, monospace">'
 )
-parts.append('<defs>'
-             f'<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'
-             f'<stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/>'
-             f'</linearGradient></defs>')
+parts.append(
+    '<defs>'
+    f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
+    f'<stop offset="0" stop-color="{BG2}"/><stop offset="1" stop-color="{BG}"/>'
+    '</linearGradient>'
+    '<linearGradient id="borderG" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#38bdf8">'
+    '<animate attributeName="stop-color" values="#38bdf8;#a855f7;#34d399;#38bdf8" dur="8s" repeatCount="indefinite"/>'
+    '</stop>'
+    '<stop offset="1" stop-color="#c084fc">'
+    '<animate attributeName="stop-color" values="#c084fc;#34d399;#38bdf8;#c084fc" dur="8s" repeatCount="indefinite"/>'
+    '</stop>'
+    '</linearGradient>'
+    f'<linearGradient id="asciiGrad" gradientUnits="userSpaceOnUse" x1="0" y1="{TITLEBAR_H}" x2="{CANVAS_W}" y2="{CANVAS_H - STATUS_H}">'
+    '<stop offset="0%" stop-color="#7dd3fc"/>'
+    '<stop offset="50%" stop-color="#c4b5fd"/>'
+    '<stop offset="100%" stop-color="#6ee7b7"/>'
+    '</linearGradient>'
+    '<radialGradient id="glowTop" cx="20%" cy="15%" r="60%">'
+    '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>'
+    '<stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>'
+    '</radialGradient>'
+    '<radialGradient id="glowBot" cx="85%" cy="85%" r="55%">'
+    '<stop offset="0%" stop-color="#a855f7" stop-opacity="0.16"/>'
+    '<stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>'
+    '</radialGradient>'
+    '</defs>'
+)
 
-parts.append(f'<rect width="{CANVAS_W}" height="{CANVAS_H}" rx="12" fill="url(#bg)"/>')
-parts.append(f'<rect x="0.5" y="0.5" width="{CANVAS_W-1}" height="{CANVAS_H-1}" rx="12" '
-             f'fill="none" stroke="{FRAME}" stroke-width="1"/>')
+parts.append(f'<rect width="{CANVAS_W}" height="{CANVAS_H}" rx="14" fill="url(#bg)"/>')
+parts.append(f'<rect width="{CANVAS_W}" height="{CANVAS_H}" rx="14" fill="url(#glowTop)"/>')
+parts.append(f'<rect width="{CANVAS_W}" height="{CANVAS_H}" rx="14" fill="url(#glowBot)"/>')
+parts.append(f'<rect x="0.75" y="0.75" width="{CANVAS_W-1.5}" height="{CANVAS_H-1.5}" rx="14" '
+             f'fill="none" stroke="url(#borderG)" stroke-width="1.4" stroke-opacity="0.72"/>')
 
 USER_HANDLE = os.environ.get("GH_PROFILE_USER", "soungvichka58-tech")
 FULL_NAME = os.environ.get("PROFILE_FULL_NAME", "Soung Vichka")
@@ -140,11 +169,13 @@ for ry, line in enumerate(rows_txt):
 status_line_y = TITLEBAR_H + ART_H + PAD * 0.35
 status_y = status_line_y + 19
 whoami_str = f"{USER_HANDLE}@github:~$ whoami {FULL_NAME}"
-cursor_offset = PAD + int(len(whoami_str) * 7.6)
-parts.append(f'<line x1="0" y1="{status_line_y:.1f}" x2="{CANVAS_W}" y2="{status_line_y:.1f}" stroke="{FRAME}"/>')
+cursor_offset = PAD + int(len(whoami_str) * 8.05)
+parts.append(f'<line x1="0" y1="{status_line_y:.1f}" x2="{CANVAS_W}" y2="{status_line_y:.1f}" stroke="{FRAME}" stroke-opacity="0.6"/>')
 parts.append(f'<text x="{PAD}" y="{status_y:.1f}" fill="{TITLE_TEXT}" font-size="13">'
-             f'{USER_HANDLE}@github:~$ whoami <tspan fill="{INK}">{FULL_NAME}</tspan></text>')
-parts.append(f'<rect x="{cursor_offset}" y="{status_y-12:.1f}" width="8" height="14" fill="{INK}">'
+             f'<tspan fill="{ACCENT_GREEN}" font-weight="700">{USER_HANDLE}</tspan>'
+             f'<tspan fill="{TITLE_TEXT}">@github:~$ whoami </tspan>'
+             f'<tspan fill="{ACCENT_CYAN}" font-weight="700">{FULL_NAME}</tspan></text>')
+parts.append(f'<rect x="{cursor_offset}" y="{status_y-12:.1f}" width="8" height="14" rx="1.5" fill="{ACCENT_CYAN}">'
              f'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.51;1" '
              f'dur="1s" repeatCount="indefinite"/></rect>')
 

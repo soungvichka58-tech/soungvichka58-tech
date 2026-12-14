@@ -30,7 +30,7 @@ jobs:
         run: python scripts/fetch_contributions.py
 
       - name: Render heatmap SVG
-        run: python scripts/generate_streak_svg.py $GH_PROFILE_USER contrib-heatmap.svg
+        run: python scripts/render_heatmap_svg.py
 
       - name: Commit and push (if changed)
         run: |

@@ -4,12 +4,12 @@ profile-README-template.md
 AVIVASHISHTA29-main/
 requirements-local.txt
 
-# Local preview HTMLs & scratch files
+# Local preview HTMLs, videos & scratch files
 preview_*.html
 scratch_*
 avi-ascii-static.svg
-info-card.svg
 source-prepped.png
+*.mp4
 
 # Python artifacts
 __pycache__/
