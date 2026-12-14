@@ -95,7 +95,7 @@ This creates a borderless, transparent animated SVG with pop-and-flash effects.
 --- Step E: Customize README.md ---
 Open `README.md` and replace:
   - Header prompts: change `harshit@github` to `yourusername@github`
-  - Name and tagline: `Fullstack Developer · AI Builder`
+ 
   - Badges: replace the URLs and usernames with your own links.
 
 ================================================================================

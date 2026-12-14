@@ -6,21 +6,15 @@
 <br>
 <br>
 
-<!-- Hero row: neon gradient typing ASCII portrait beside 3D rocking aurora wordmark
-     Widths 370 / 480 keep both panels aligned at the same visual height (~385px) -->
+<!-- Hero row: neon gradient typing ASCII portrait beside animated Neofetch & Tech Stack card
+     Widths 370 / 480 keep both panels aligned at the exact same height (~385px) -->
 <table>
 <tr>
 <td valign="top"><img src="./portrait.svg" width="370" alt="Soung Vichka — Animated ASCII Portrait" /></td>
-<td valign="top"><img src="./wordmark.svg" width="480" alt="VICHKA — Animated 3D ASCII Wordmark" /></td>
+<td valign="top"><img src="./info-card.svg" width="480" alt="Soung Vichka — Neofetch Profile & Tech Stack" /></td>
 </tr>
 </table>
 
-<br>
-
-<!-- Animated Neofetch & Tech Stack Dashboard -->
-<img src="./info-card.svg" width="860" alt="Soung Vichka — Neofetch Profile & Tech Stack" />
-
-<br>
 <br>
 
 <!-- Animated Glowing Contribution Heatmap + Live Stats
