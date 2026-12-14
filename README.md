@@ -1,5 +1,10 @@
 <div align="center">
 
+<!-- Animated Glowing ASCII Name Banner -->
+<img src="./vichka-banner.svg" width="480" alt="VICHKA — Animated ASCII Banner" />
+
+<br>
+
 <!-- Animated Cyber-Aurora Hero Banner -->
 <img src="./hero-banner.svg" width="860" alt="Soung Vichka — Cyber Aurora Hero Banner" />
 
